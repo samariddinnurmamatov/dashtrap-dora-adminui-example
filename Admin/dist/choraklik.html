@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choraklik Plan</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .container {
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center">Choraklik Plan</h1>
+        <form id="plansForm">
+            <div class="form-group">
+                <label for="planType">Plan Type</label>
+                <select class="form-control" id="planType" name="planType" required>
+                    <option value="quarterly">Choraklik</option>
+                </select>
+            </div>
+            <div class="form-group" id="yearSelect">
+                <label for="year">Year</label>
+                <select class="form-control" id="year" name="year"></select>
+            </div>
+            <div class="form-group" id="quarterSelect">
+                <label for="quarter">Quarter</label>
+                <select class="form-control" id="quarter" name="quarter">
+                    <option value="1">1st Quarter</option>
+                    <option value="2">2nd Quarter</option>
+                    <option value="3">3rd Quarter</option>
+                    <option value="4">4th Quarter</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.6.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const year = document.getElementById("year");
+
+            function populateYears(select) {
+                const currentYear = new Date().getFullYear();
+                select.innerHTML = "";
+                for (let i = currentYear - 10; i <= currentYear + 10; i++) {
+                    const option = document.createElement("option");
+                    option.value = i;
+                    option.textContent = i;
+                    select.appendChild(option);
+                }
+            }
+
+            populateYears(year);
+        });
+    </script>
+</body>
+</html>
